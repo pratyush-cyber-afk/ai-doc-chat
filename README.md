@@ -34,6 +34,9 @@ for now. The free instance sleeps when idle, so the first load can take about a 
 - Login with Google (OpenID Connect) and email/password (API only for now) via Better Auth; sessions stored in Postgres
 - Per-user access levels: each user has a role (`user`/`admin`) and an access level stored server-side; it's read from the session on every request, so a level change applies on the next message without logging in again
 - Logged-out visitors get public access; the UI shows who is signed in, and signing out also clears the conversation
+- Agentic RAG: Claude gets a `search_docs` tool and decides whether to search, and how many times (up to 3 steps), instead of searching on every message
+- Human-in-the-loop tickets: a mocked `create_ticket` tool (signed-in users only) pauses for an Approve/Deny card showing the exact details; nothing is created without a yes
+- MCP server: `scripts/mcp-server.ts` exposes `search_docs` (public documents only) to any MCP client, such as Claude desktop, Cursor or the MCP Inspector
 
 ## Tech stack
 
@@ -49,7 +52,8 @@ for now. The free instance sleeps when idle, so the first load can take about a 
 
 | Method | Route            | What it does                                               |
 | ------ | ---------------- | ---------------------------------------------------------- |
-| POST   | `/api/chat`      | Streams a reply as NDJSON events (`sources`, `text`, `error`, `done`) |
+| POST   | `/api/chat`      | Streams a reply as NDJSON events (`text`, `approval`, `sources`, `error`, `done`) |
+| POST   | `/api/chat/approve` | Body `{ pendingId, approved }`: approves or denies a paused tool call and streams the rest of the reply |
 | GET/POST | `/api/auth/*`  | Better Auth routes (sign-in, callback, session, sign-out)  |
 
 ## Sample documents: Charon Colonial
@@ -73,12 +77,16 @@ They double as test fixtures:
 
 ## How a question is answered
 
-1. **Retrieve:** the question is embedded and searched two ways, by meaning (pgvector) and by keywords
-   (Postgres full-text search). Both searches filter by access level first. The two ranked lists are
-   merged with RRF and the top 3 chunks are kept.
-2. **Augment:** the chunks are wrapped in a `<documents>` block and added to the user's turn.
-   A `sources` event (document titles and headings only) is sent to the browser.
-3. **Generate:** Claude streams the answer, which the server forwards as `text` events.
+1. **Decide:** Claude gets the conversation plus a menu of tools (`search_docs`, and `create_ticket` when
+   signed in). For a greeting it just answers; for a question it calls `search_docs` with a query it writes.
+2. **Retrieve:** the tool embeds the query and searches two ways, by meaning (pgvector) and by keywords
+   (Postgres full-text search). Both filter by the access level from the session (never from the model).
+   The lists are merged with RRF and the top 3 chunks come back inside a `<documents>` block.
+3. **Generate:** Claude may search again (at most 3 steps in total), then streams the answer as `text`
+   events. A `sources` event (titles and headings from the tool results) is sent at the end.
+4. **Approve (writes only):** if Claude asks to create a ticket, the SDK pauses before running it. The
+   server stores the paused conversation and sends an `approval` event; the browser shows Approve/Deny and
+   posts the answer to `/api/chat/approve`, which resumes the conversation.
 
 ## Evaluation
 
@@ -93,6 +101,17 @@ against both search modes and exits with an error if any restricted document lea
 Hybrid is the default. Its first run let an off-topic question through (the word "world" matched),
 so the keyword branch also got a distance cutoff. One known miss in both modes: "Is the Asphodel
 colony safe?" at survey level, a meaning gap that a reranker or query rewriting should fix.
+
+## MCP server
+
+`scripts/mcp-server.ts` is a small [Model Context Protocol](https://modelcontextprotocol.io) server
+(stdio) with one tool, `search_docs`, hard-wired to the `public` access level. Try it with the Inspector:
+
+```bash
+npx @modelcontextprotocol/inspector npx tsx --env-file=.env scripts/mcp-server.ts
+```
+
+It logs to stderr only, because stdout carries the protocol messages.
 
 ## Getting started
 
@@ -218,6 +237,14 @@ docker compose exec db psql -U app -d ai_doc_chat -c "update \"user\" set \"acce
 - The signed-in user's name is rendered as React text, never as HTML or markdown
 - Unused endpoints and packages were removed to reduce attack surface
 - Separate auth secrets for local and production
+- Tool arguments are model output, so security values never come from them: the access level and the ticket owner are bound from the session when the tools are built
+- The write tool (`create_ticket`) is only offered to signed-in users (least agency) and has `needsApproval`, so the SDK never runs it without a human yes
+- Pending approvals are stored server-side under a random id, tied to their owner, single-use and expiring after 10 minutes; the browser can only say yes or no to an id, never change what is approved
+- "Not found", "not yours" and "expired" approvals all return the same 404, so ids can't be probed
+- Extra tool calls from the same step are denied by default (fail closed), and no answer means no ticket
+- The agent loop is capped at 3 steps, which bounds cost and stops runaway loops
+- Tool errors return a generic sentence to the model, so database or API details can't end up in a reply
+- The MCP server has no user identity over stdio, so it only ever searches `public` documents
 
 ### Attack-tested (Week 8)
 
@@ -277,6 +304,13 @@ Known open gap: logged-out limits are per IP, so rotating IPs gets a fresh allow
 - Code defines the `<documents>` boundary; the prompt only polices what's inside it
 - A read-then-write in JS loses updates under concurrency; doing the add inside one SQL upsert fixes it
 - Deploying doesn't run migrations, and the old instance keeps serving until the new deploy is live, so test only after that
+- With tool calling the model only asks; my code decides what's on the menu and what actually runs
+- Agentic RAG costs more per answer: the tool menu is sent on every call and each step resends the whole context
+- A question with two topics gets two focused searches, which match far better (0.29–0.45 distance vs about 0.65)
+- The approval card caught a model mistake (a ticket about the wrong topic), not just attacks
+- The browser only sends text history, so the agent forgets past tool results; server-side conversation memory would fix that
+- MCP is a standard plug between AI apps and tools; over stdio, stdout is the protocol channel, so logs go to stderr
+- Client-side input checks in a tool UI are UX; the server's zod schema is the real gate
 
 ## Roadmap
 
@@ -288,3 +322,4 @@ Known open gap: logged-out limits are per IP, so rotating IPs gets a fresh allow
 - [x] Week 6: sessions vs JWT ✅, OAuth/OIDC ✅, PortSwigger access control + auth labs ✅, Better Auth with Google login ✅, per-user access levels and token budget ✅
 - [x] Week 7: OWASP LLM + Agentic Top 10 (2026) ✅, MITRE ATLAS ✅, prompt injection practice (Lakera Agent Breaker, PortSwigger Web LLM labs) ✅
 - [x] Week 8: attacked my own app (6 attacks) ✅, durable per-account token budget in Postgres ✅
+- [x] Week 9: `search_docs` agent tool ✅, `create_ticket` with human approval ✅, MCP server ✅, OWASP MCP cheat sheet ✅
