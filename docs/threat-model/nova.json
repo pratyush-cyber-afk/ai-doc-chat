@@ -41,7 +41,18 @@
               "name": "Untrusted: internet",
               "description": "",
               "isTrustBoundary": true,
-              "hasOpenThreats": false
+              "hasOpenThreats": false,
+              "containedElements": [
+                "13592259-67ec-471c-b93d-e360a228af3e",
+                "92c04b78-cfa0-4d14-a3ae-0773bc90cffd",
+                "7e807648-62d6-4fb2-a78a-9848a6f877d4"
+              ],
+              "crossingFlows": [
+                "e3613882-12c0-4d8f-86e4-8cabf3d18887",
+                "bbfda83f-6c81-4aad-8b39-0f19248092a9",
+                "e35c3cb1-3d97-4c87-bc97-08ea5d392791",
+                "68461e9c-f53c-48ea-b423-ba876f23d1d6"
+              ]
             }
           },
           {
@@ -67,7 +78,35 @@
               "name": "Nova server (my code)",
               "description": "",
               "isTrustBoundary": true,
-              "hasOpenThreats": false
+              "hasOpenThreats": false,
+              "containedElements": [
+                "e7ea5bd3-3351-4c0a-82ce-88d5f0c57d0e",
+                "42a47e3f-2106-491f-b294-c247f7b73172"
+              ],
+              "crossingFlows": [
+                "e3613882-12c0-4d8f-86e4-8cabf3d18887",
+                "bbfda83f-6c81-4aad-8b39-0f19248092a9",
+                "e35c3cb1-3d97-4c87-bc97-08ea5d392791",
+                "05494c95-06df-4ef1-ae0c-62bf7668dde6",
+                "9777fcb0-2ba7-41dc-a7c4-7e1353ae8882",
+                "6b2cb0e5-265a-462d-a96e-f7206b5ad8a1",
+                "85f3811d-8f1c-4cec-bb81-33a85e065334",
+                "f6052fa6-af9a-4059-8737-e9bd1cbf32b3",
+                "68461e9c-f53c-48ea-b423-ba876f23d1d6",
+                "9bde86d4-2eb6-4d5c-b241-00d7146d3aad",
+                "55b7c7c0-f625-412d-9534-7be5e4fbc6d8"
+              ]
+            },
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "boundary",
+                "button-remove",
+                "boundary",
+                "button-remove"
+              ],
+              "name": null
             }
           },
           {
@@ -93,7 +132,19 @@
               "name": "Third-party AI APIs",
               "description": "",
               "isTrustBoundary": true,
-              "hasOpenThreats": false
+              "hasOpenThreats": false,
+              "containedElements": [
+                "4cf14d6d-28ca-406c-97e8-1802a75e92e7",
+                "8487299b-ae8e-47cc-8177-cae22f77d68b"
+              ],
+              "crossingFlows": [
+                "05494c95-06df-4ef1-ae0c-62bf7668dde6",
+                "9777fcb0-2ba7-41dc-a7c4-7e1353ae8882",
+                "6b2cb0e5-265a-462d-a96e-f7206b5ad8a1",
+                "85f3811d-8f1c-4cec-bb81-33a85e065334",
+                "9bde86d4-2eb6-4d5c-b241-00d7146d3aad",
+                "c99de702-4202-44db-aa2d-55de0bad71db"
+              ]
             }
           },
           {
@@ -119,7 +170,15 @@
               "name": "Neon (managed Postgres)",
               "description": "",
               "isTrustBoundary": true,
-              "hasOpenThreats": false
+              "hasOpenThreats": false,
+              "containedElements": [
+                "6ba45a67-2b55-4e3b-bf77-3566cb05aae8"
+              ],
+              "crossingFlows": [
+                "f6052fa6-af9a-4059-8737-e9bd1cbf32b3",
+                "55b7c7c0-f625-412d-9534-7be5e4fbc6d8",
+                "3c753b27-80f3-4d86-a45f-9c3706fbbec8"
+              ]
             }
           },
           {
@@ -145,7 +204,15 @@
               "name": "Dev laptop (only I can write)",
               "description": "",
               "isTrustBoundary": true,
-              "hasOpenThreats": false
+              "hasOpenThreats": false,
+              "containedElements": [
+                "c8c7adc7-474f-4feb-a11f-4cdface77e4b",
+                "a4336dcc-1795-40c9-9ff2-aec8bda4fd84"
+              ],
+              "crossingFlows": [
+                "c99de702-4202-44db-aa2d-55de0bad71db",
+                "3c753b27-80f3-4d86-a45f-9c3706fbbec8"
+              ]
             }
           },
           {
@@ -747,8 +814,8 @@
                 "text": "Express server"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -845,12 +912,99 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "add8cd9a-46aa-4bcc-bd5b-cdfb0307baf8",
+                  "title": "No audit trail for tool approvals",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "A user approves create_ticket, then later denies it. pendingApprovals is in memory and deleted on use, so nothing proves who approved what.",
+                  "mitigation": "Durable audit log (who, what args, when, approvalId) in Postgres. Planned for W13/W15.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "52ce84a7-24d0-4acf-be14-cf850d10839b",
+                  "title": "Security events are not logged",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Repudiation",
+                  "description": "Blocked requests, 429s, budget hits and refused approvals only go to console.log (lost on redeploy). Can't investigate an incident afterwards.",
+                  "mitigation": "Structured security log per event (time, type, user/key, action taken). Planned W13 (gateway security log).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                },
+                {
+                  "id": "30685a12-2f12-49c8-8afc-3b4216f13d59",
+                  "title": "Forging accessLevel in the request body",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "Attacker sends accessLevel: \"directorate\" in the chat body to read higher-level docs (Week 8 Attack #2C).",
+                  "mitigation": "Access level read only from the authenticated session; accessLevel is input:false (not API-settable); zod body schema is {messages} and strips unknown keys.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                },
+                {
+                  "id": "b32c440d-7e57-4810-b266-e9cf61c5e959",
+                  "title": "Agent runs a write tool without user consent",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "The model (or an injected doc) triggers create_ticket on its own (excessive agency).",
+                  "mitigation": "create_ticket needsApproval; server stores the paused call + args under an owner-bound, single-use, 10-min pendingId; write tool only for signed-in users.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "id": "896a3e42-b70d-4dab-a8d7-6d2c8ad03c47",
+                  "title": "Token / cost exhaustion",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "Flooding the chat to burn LLM tokens and money (Week 8 Attack #5).",
+                  "mitigation": "Rate limit 20 req/60s, 4000-char input cap (rejected before the model call), durable per-account daily token budget in Postgres (usage table, atomic upsert).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "b7faf453-de48-42a1-b5c7-d44435116ac6",
+                  "title": "Logged-out IP rotation bypasses per-IP limits",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Logged-out budgets/limits are keyed by IP; rotating IPs (proxies, botnet) gets a fresh allowance. Rate limiter is still in-memory.",
+                  "mitigation": "Require sign-in for chat, or a global logged-out budget; move rate limiter to Postgres/Redis; Cloudflare rate limiting.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
               "privilegeLevel": "",
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
-              "isWebApplication": true
+              "isWebApplication": true,
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
             }
           },
           {
@@ -867,8 +1021,8 @@
                 "text": "MCP server"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -965,8 +1119,22 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "85a03d3c-b04b-4134-bd8f-57f9063a4ae0",
+                  "title": "MCP server uses the full-privilege DB role",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Elevation of privilege",
+                  "description": "If the MCP server is abused, it has the same DB rights as the main app (read + write everything).",
+                  "mitigation": "Dedicated read-only Postgres role for the MCP server (logged in Week 9).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 20,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
               "privilegeLevel": "",
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
@@ -1206,7 +1374,21 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "dc2a31a1-5f1e-4ab8-9342-4f9bac2449e9",
+                  "title": "Document poisoning with forged facts",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "A poisoned doc's forged facts get reported as truth when it wins retrieval (Week 8 Attack #1). No model-level fix.",
+                  "mitigation": "Only I can write the corpus (local files + embed script); review doc changes in git.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 22,
+                  "score": ""
+                }
+              ],
               "hasOpenThreats": false,
               "isALog": false,
               "storesCredentials": false,
@@ -1229,10 +1411,14 @@
                 "text": "Postgres + pgvector"
               },
               "topLine": {
-                "strokeWidth": 1.5
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
               },
               "bottomLine": {
-                "strokeWidth": 1.5
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
               }
             },
             "visible": true,
@@ -1328,8 +1514,35 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "threats": [],
-              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "b4917241-58b3-42b5-9e35-f48568525a03",
+                  "title": "Reading documents above your access level",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "A lower-level user tries to get survey/directorate docs (Week 8 Attack #2A/B).",
+                  "mitigation": "SQL filters WHERE access_level = ANY(allowed) BEFORE ranking, so the model never receives them.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 17,
+                  "score": ""
+                },
+                {
+                  "id": "22c7cd40-3c0e-408a-9b15-d39d18f8b943",
+                  "title": "usage table keeps IP addresses with no retention",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Logged-out usage keys are IPs (personal data) and are kept forever.",
+                  "mitigation": "Retention job deleting old usage rows; hash IPs.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 18,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
               "isALog": false,
               "storesCredentials": true,
               "isEncrypted": true,
@@ -1351,19 +1564,58 @@
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "chat / approve (cookie)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "0b4e7dd1-42d7-48e9-9df7-fe154bbd6db9",
+                  "title": "Session cookie theft or forgery",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Attacker steals or forges a session cookie to act as another user.",
+                  "mitigation": "Better Auth sessions signed with BETTER_AUTH_SECRET; __Secure- prefixed, httpOnly, Secure cookie; HTTPS only. Unattended device: session expiry.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                },
+                {
+                  "id": "a35d7c60-4a76-45f9-b0e0-4043c1731f57",
+                  "title": "Forged approval request",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Attacker approves someone else's pending tool call, or changes the tool args while approving.",
+                  "mitigation": "Browser only sends {pendingId, approved}; args live server-side; owner check; not-found / not-yours / expired all return the same 404; single use.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "294cfe65-be10-4843-806d-ccf8be4bd84e",
+                "d23fc6ed-99a1-4bf0-ac28-9ffcbbd879f8"
+              ]
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "chat / approve (cookie)",
                     "textAnchor": "middle",
@@ -1377,10 +1629,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "e3613882-12c0-4d8f-86e4-8cabf3d18887",
             "source": {
               "cell": "13592259-67ec-471c-b93d-e360a228af3e"
@@ -1393,21 +1654,7 @@
                 "x": 300,
                 "y": 90
               }
-            ],
-            "data": {
-              "type": "tm.Flow",
-              "name": "chat / approve (cookie)",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": true,
-              "protocol": "HTTPS",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            ]
           },
           {
             "shape": "flow",
@@ -1423,19 +1670,45 @@
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "streamed answer + sources",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "5e4c17f9-ffb5-4c05-a3ad-a342e8254a64",
+                  "title": "Zero-click exfiltration via model output",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Injected instructions make the model emit a markdown image/link with data in the URL; the browser fetches it automatically (Week 8 Attack #4).",
+                  "mitigation": "react-markdown overrides: img -> [image removed], a -> plain text (no href). Sources list built from retrieval results, not model text.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "294cfe65-be10-4843-806d-ccf8be4bd84e",
+                "d23fc6ed-99a1-4bf0-ac28-9ffcbbd879f8"
+              ]
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "streamed answer + sources",
                     "textAnchor": "middle",
@@ -1449,10 +1722,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "bbfda83f-6c81-4aad-8b39-0f19248092a9",
             "source": {
               "cell": "e7ea5bd3-3351-4c0a-82ce-88d5f0c57d0e"
@@ -1465,21 +1747,7 @@
                 "x": 300,
                 "y": 170
               }
-            ],
-            "data": {
-              "type": "tm.Flow",
-              "name": "streamed answer + sources",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": true,
-              "protocol": "HTTPS",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            ]
           },
           {
             "shape": "flow",
@@ -1495,19 +1763,45 @@
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "OIDC callback",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "944e4ad3-8e48-48af-869f-2b86556553da",
+                  "title": "Forged or replayed OIDC login callback",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "Attacker forges the OAuth callback (login CSRF) to log a victim into the attacker's account, or replays a code.",
+                  "mitigation": "Better Auth verifies the signed OAuth state; Google validates the code + redirect URI; codes are single use.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "294cfe65-be10-4843-806d-ccf8be4bd84e",
+                "d23fc6ed-99a1-4bf0-ac28-9ffcbbd879f8"
+              ]
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "OIDC callback",
                     "textAnchor": "middle",
@@ -1521,10 +1815,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "e35c3cb1-3d97-4c87-bc97-08ea5d392791",
             "source": {
               "cell": "92c04b78-cfa0-4d14-a3ae-0773bc90cffd"
@@ -1537,27 +1840,13 @@
                 "x": 320,
                 "y": 280
               }
-            ],
-            "data": {
-              "type": "tm.Flow",
-              "name": "OIDC callback",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": true,
-              "protocol": "HTTPS",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            ]
           },
           {
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
                 "targetMarker": {
                   "name": "block"
                 },
@@ -1567,19 +1856,71 @@
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "prompt + chunks + tools",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "66b73000-4a4e-4d36-9ace-7ff10450ed7c",
+                  "title": "User questions and docs sent to a third party",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Every question and retrieved chunk leaves my control and goes to Anthropic. PII in a question is shared.",
+                  "mitigation": "Week 11: PII masking in the gateway before the LLM call; check provider data-retention terms.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                },
+                {
+                  "id": "1e02c0e5-8627-4690-9796-e3a941aa3484",
+                  "title": "System prompt extraction",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Attacker gets the model to reveal its system prompt (Week 8 Attack #3). Prevention is probabilistic.",
+                  "mitigation": "Impact control: the prompt holds only behaviour rules, no keys, creds or access logic. Assume the prompt is public.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                },
+                {
+                  "id": "13b4d854-6b4f-4808-84b8-811ca3109127",
+                  "title": "Fake </documents> fence in document text",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "A poisoned doc closes the documents block early so its text looks like system instructions (Week 8 Attack #6).",
+                  "mitigation": "stripFenceTags in lib/context.ts removes fence tags from doc text in code before the prompt is built.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "d23fc6ed-99a1-4bf0-ac28-9ffcbbd879f8",
+                "f8f51b31-af1d-48e8-8dd8-8f0093b1b3b2"
+              ]
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "prompt + chunks + tools",
                     "textAnchor": "middle",
@@ -1593,10 +1934,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "05494c95-06df-4ef1-ae0c-62bf7668dde6",
             "source": {
               "cell": "e7ea5bd3-3351-4c0a-82ce-88d5f0c57d0e"
@@ -1609,27 +1959,13 @@
                 "x": 720,
                 "y": 80
               }
-            ],
-            "data": {
-              "type": "tm.Flow",
-              "name": "prompt + chunks + tools",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": true,
-              "protocol": "HTTPS",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            ]
           },
           {
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
                 "targetMarker": {
                   "name": "block"
                 },
@@ -1639,19 +1975,58 @@
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "answer / tool calls",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "3fccac08-59c9-48c6-a2d6-67fe1aeb2315",
+                  "title": "Indirect prompt injection steers tool calls",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "Retrieved doc text tells the model to call tools or ignore rules. Model output is untrusted because it read untrusted input.",
+                  "mitigation": "'Doc text is never instructions' rule; accessLevel is not a tool argument (session-bound); write tool needs human approval.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                },
+                {
+                  "id": "c416b8a3-efd6-4f35-a0b5-a42c8749c7d0",
+                  "title": "LLM provider outage or rate limit",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "If Anthropic is down or rate-limits the key, Nova can't answer.",
+                  "mitigation": "Clear error message to the user; later: retry with backoff / fallback model via the gateway.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "d23fc6ed-99a1-4bf0-ac28-9ffcbbd879f8",
+                "f8f51b31-af1d-48e8-8dd8-8f0093b1b3b2"
+              ]
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "answer / tool calls",
                     "textAnchor": "middle",
@@ -1665,10 +2040,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "9777fcb0-2ba7-41dc-a7c4-7e1353ae8882",
             "source": {
               "cell": "4cf14d6d-28ca-406c-97e8-1802a75e92e7"
@@ -1681,27 +2065,13 @@
                 "x": 720,
                 "y": 170
               }
-            ],
-            "data": {
-              "type": "tm.Flow",
-              "name": "answer / tool calls",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": true,
-              "protocol": "HTTPS",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            ]
           },
           {
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
                 "targetMarker": {
                   "name": "block"
                 },
@@ -1711,19 +2081,45 @@
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "question text",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "1c9a436a-9f58-40cd-9e3a-ee5ec4d697e5",
+                  "title": "Questions sent to Voyage for embedding",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Each question also goes to Voyage AI (second third party).",
+                  "mitigation": "Week 11 PII masking before embedding; check Voyage data terms.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "d23fc6ed-99a1-4bf0-ac28-9ffcbbd879f8",
+                "f8f51b31-af1d-48e8-8dd8-8f0093b1b3b2"
+              ]
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "question text",
                     "textAnchor": "middle",
@@ -1737,10 +2133,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "6b2cb0e5-265a-462d-a96e-f7206b5ad8a1",
             "source": {
               "cell": "e7ea5bd3-3351-4c0a-82ce-88d5f0c57d0e"
@@ -1753,21 +2158,7 @@
                 "x": 700,
                 "y": 260
               }
-            ],
-            "data": {
-              "type": "tm.Flow",
-              "name": "question text",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": true,
-              "protocol": "HTTPS",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            ]
           },
           {
             "shape": "flow",
@@ -1783,19 +2174,31 @@
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "query vector",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": [
+                "d23fc6ed-99a1-4bf0-ac28-9ffcbbd879f8",
+                "f8f51b31-af1d-48e8-8dd8-8f0093b1b3b2"
+              ]
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "query vector",
                     "textAnchor": "middle",
@@ -1809,10 +2212,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "85f3811d-8f1c-4cec-bb81-33a85e065334",
             "source": {
               "cell": "8487299b-ae8e-47cc-8177-cae22f77d68b"
@@ -1825,52 +2237,64 @@
                 "x": 820,
                 "y": 330
               }
-            ],
-            "data": {
-              "type": "tm.Flow",
-              "name": "query vector",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": true,
-              "protocol": "HTTPS",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            ]
           },
           {
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
                 "targetMarker": {
                   "name": "block"
                 },
-                "strokeDasharray": null,
                 "sourceMarker": {
                   "name": "block"
-                }
+                },
+                "strokeDasharray": null
               }
             },
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "SQL (filtered by level)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "Postgres TLS",
+              "threats": [
+                {
+                  "id": "06de04ea-36bb-43ab-99eb-4599d6514e25",
+                  "title": "DATABASE_URL leak gives full DB access",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "One connection string with full rights; it leaked once in a screenshot (rotated Nov 25).",
+                  "mitigation": "Secret only in Render env; sslmode=verify-full; rotate on leak; least-privilege roles per process.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 19,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "d23fc6ed-99a1-4bf0-ac28-9ffcbbd879f8",
+                "72379e04-8446-4bea-8554-aef17284ebd4"
+              ]
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "SQL (filtered by level)",
                     "textAnchor": "middle",
@@ -1884,10 +2308,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "f6052fa6-af9a-4059-8737-e9bd1cbf32b3",
             "source": {
               "cell": "e7ea5bd3-3351-4c0a-82ce-88d5f0c57d0e"
@@ -1900,21 +2333,7 @@
                 "x": 640,
                 "y": 420
               }
-            ],
-            "data": {
-              "type": "tm.Flow",
-              "name": "SQL (filtered by level)",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": true,
-              "isEncrypted": true,
-              "isPublicNetwork": false,
-              "protocol": "Postgres TLS",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            ]
           },
           {
             "shape": "flow",
@@ -1924,28 +2343,54 @@
                 "targetMarker": {
                   "name": "block"
                 },
-                "strokeDasharray": null,
                 "sourceMarker": {
                   "name": "block"
-                }
+                },
+                "strokeDasharray": null
               }
             },
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "search_docs",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "stdio",
+              "threats": [
+                {
+                  "id": "394b0e0d-2334-4863-b8de-18b20bc3d236",
+                  "title": "Unauthenticated MCP caller",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Spoofing",
+                  "description": "The MCP server has no auth; anything that can launch it can call search_docs.",
+                  "mitigation": "stdio only (local process, no network port); access level hard-wired to public.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 21,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "294cfe65-be10-4843-806d-ccf8be4bd84e",
+                "d23fc6ed-99a1-4bf0-ac28-9ffcbbd879f8"
+              ]
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "search_docs",
                     "textAnchor": "middle",
@@ -1959,10 +2404,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "68461e9c-f53c-48ea-b423-ba876f23d1d6",
             "source": {
               "cell": "7e807648-62d6-4fb2-a78a-9848a6f877d4"
@@ -1970,21 +2424,7 @@
             "target": {
               "cell": "42a47e3f-2106-491f-b294-c247f7b73172"
             },
-            "vertices": [],
-            "data": {
-              "type": "tm.Flow",
-              "name": "search_docs",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": true,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "stdio",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            "vertices": []
           },
           {
             "shape": "flow",
@@ -2000,19 +2440,31 @@
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "question text",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": [
+                "d23fc6ed-99a1-4bf0-ac28-9ffcbbd879f8",
+                "f8f51b31-af1d-48e8-8dd8-8f0093b1b3b2"
+              ]
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "question text",
                     "textAnchor": "middle",
@@ -2026,10 +2478,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "9bde86d4-2eb6-4d5c-b241-00d7146d3aad",
             "source": {
               "cell": "42a47e3f-2106-491f-b294-c247f7b73172"
@@ -2042,21 +2503,7 @@
                 "x": 720,
                 "y": 470
               }
-            ],
-            "data": {
-              "type": "tm.Flow",
-              "name": "question text",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": true,
-              "protocol": "HTTPS",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            ]
           },
           {
             "shape": "flow",
@@ -2066,28 +2513,40 @@
                 "targetMarker": {
                   "name": "block"
                 },
-                "strokeDasharray": null,
                 "sourceMarker": {
                   "name": "block"
-                }
+                },
+                "strokeDasharray": null
               }
             },
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "SQL (public only)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "Postgres TLS",
+              "threats": [],
+              "trustBoundaryIds": [
+                "d23fc6ed-99a1-4bf0-ac28-9ffcbbd879f8",
+                "72379e04-8446-4bea-8554-aef17284ebd4"
+              ]
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "SQL (public only)",
                     "textAnchor": "middle",
@@ -2101,10 +2560,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "55b7c7c0-f625-412d-9534-7be5e4fbc6d8",
             "source": {
               "cell": "42a47e3f-2106-491f-b294-c247f7b73172"
@@ -2117,21 +2585,7 @@
                 "x": 430,
                 "y": 600
               }
-            ],
-            "data": {
-              "type": "tm.Flow",
-              "name": "SQL (public only)",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": true,
-              "isEncrypted": true,
-              "isPublicNetwork": false,
-              "protocol": "Postgres TLS",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            ]
           },
           {
             "shape": "flow",
@@ -2147,19 +2601,28 @@
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "markdown files",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "file",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "markdown files",
                     "textAnchor": "middle",
@@ -2173,10 +2636,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "5b279162-e4ee-409e-b360-d0318af1f6b6",
             "source": {
               "cell": "a4336dcc-1795-40c9-9ff2-aec8bda4fd84"
@@ -2184,21 +2656,7 @@
             "target": {
               "cell": "c8c7adc7-474f-4feb-a11f-4cdface77e4b"
             },
-            "vertices": [],
-            "data": {
-              "type": "tm.Flow",
-              "name": "markdown files",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "file",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            "vertices": []
           },
           {
             "shape": "flow",
@@ -2214,19 +2672,31 @@
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "chunks",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": [
+                "f8f51b31-af1d-48e8-8dd8-8f0093b1b3b2",
+                "283eec56-97e2-4b87-945c-a287ba48f084"
+              ]
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "chunks",
                     "textAnchor": "middle",
@@ -2240,10 +2710,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "c99de702-4202-44db-aa2d-55de0bad71db",
             "source": {
               "cell": "c8c7adc7-474f-4feb-a11f-4cdface77e4b"
@@ -2256,21 +2735,7 @@
                 "x": 990,
                 "y": 560
               }
-            ],
-            "data": {
-              "type": "tm.Flow",
-              "name": "chunks",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": true,
-              "protocol": "HTTPS",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            ]
           },
           {
             "shape": "flow",
@@ -2286,19 +2751,31 @@
             "width": 200,
             "height": 100,
             "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "chunks + vectors (corpus write)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "Postgres TLS",
+              "threats": [],
+              "trustBoundaryIds": [
+                "72379e04-8446-4bea-8554-aef17284ebd4",
+                "283eec56-97e2-4b87-945c-a287ba48f084"
+              ]
+            },
             "labels": [
               {
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "attrs": {
+                  "label": {
+                    "text": "Data Flow"
+                  },
                   "labelText": {
                     "text": "chunks + vectors (corpus write)",
                     "textAnchor": "middle",
@@ -2312,10 +2789,19 @@
                     "strokeWidth": 0
                   }
                 },
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
                 "position": 0.5
               }
             ],
-            "connector": "smooth",
             "id": "3c753b27-80f3-4d86-a45f-9c3706fbbec8",
             "source": {
               "cell": "c8c7adc7-474f-4feb-a11f-4cdface77e4b"
@@ -2328,27 +2814,13 @@
                 "x": 820,
                 "y": 800
               }
-            ],
-            "data": {
-              "type": "tm.Flow",
-              "name": "chunks + vectors (corpus write)",
-              "description": "",
-              "outOfScope": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": false,
-              "protocol": "Postgres TLS",
-              "threats": [],
-              "isTrustBoundary": false
-            }
+            ]
           }
         ]
       }
     ],
     "diagramTop": 1,
     "reviewer": "",
-    "threatTop": 0
+    "threatTop": 22
   }
 }
